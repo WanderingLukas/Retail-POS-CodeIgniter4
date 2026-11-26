@@ -2,6 +2,9 @@
 name: Deploy Retail POS to InfinityFree
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
