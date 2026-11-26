@@ -1,0 +1,32 @@
+name: Test InfinityFree FTP Deployment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-ftp:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create test file
+        run: |
+          mkdir -p deploy-test
+          echo "GitHub Actions FTP connection successful!" > deploy-test/github-actions-test.txt
+
+      - name: Upload test file to InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./deploy-test/
+          server-dir: /itlukash-retail-pos.infinityfree.me/htdocs/
+          dangerous-clean-slate: false
