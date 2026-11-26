@@ -1,0 +1,29 @@
+/* Minimalist Professional — scoped to non-dashboard pages */
+.pos-minimal #content-wrapper { background:#f7f9fc; }
+.pos-minimal #content .container-fluid { max-width:1600px; }
+.pos-minimal #content .container-fluid > h1,
+.pos-minimal #content .container-fluid > .h3 {font-size:1.65rem!important;font-weight:600!important;color:#1e293b!important;letter-spacing:-.025em;margin-bottom:1.25rem!important;}
+.pos-minimal .card {border:1px solid #e2e8f0!important;border-radius:9px!important;box-shadow:none!important;overflow:hidden;}
+.pos-minimal .card-header {background:#f8fafc!important;border-bottom:1px solid #e2e8f0!important;}
+.pos-minimal .card-header h6 {color:#334155!important;}
+.pos-minimal .btn-primary,.pos-minimal .btn-success {background:#334155!important;border-color:#334155!important;color:#fff!important;}
+.pos-minimal .btn-primary:hover,.pos-minimal .btn-success:hover {background:#1e293b!important;border-color:#1e293b!important;}
+.pos-minimal .btn-secondary,.pos-minimal .btn-warning,.pos-minimal .btn-outline-danger {background:#fff!important;border:1px solid #cbd5e1!important;color:#475569!important;}
+.pos-minimal .btn-secondary:hover,.pos-minimal .btn-warning:hover {background:#f1f5f9!important;color:#1e293b!important;}
+.pos-minimal .btn-danger {background:#fff!important;color:#b91c1c!important;border:1px solid #fecaca!important;}
+.pos-minimal .btn-danger:hover,.pos-minimal .btn-outline-danger:hover {background:#fef2f2!important;color:#991b1b!important;}
+.pos-minimal .table-responsive {border:1px solid #e2e8f0;border-radius:9px;background:#fff;margin-bottom:1.5rem;}
+.pos-minimal .table {margin-bottom:0!important;color:#475569!important;}
+.pos-minimal .table thead,.pos-minimal .table thead.table-dark,.pos-minimal .table thead.thead-dark {background:#f8fafc!important;}
+.pos-minimal .table thead th,.pos-minimal .table .thead-dark th,.pos-minimal .table .table-dark th {background:#f8fafc!important;color:#475569!important;border-color:#e2e8f0!important;font-size:.85rem;font-weight:600;padding:14px!important;}
+.pos-minimal .table td {border-color:#eef2f7!important;padding:13px 14px!important;vertical-align:middle!important;}
+.pos-minimal .table-striped tbody tr:nth-of-type(odd) {background:#fff!important;}
+.pos-minimal .table tbody tr:hover {background:#f8fafc!important;}
+.pos-minimal .table-bordered,.pos-minimal .table-bordered th,.pos-minimal .table-bordered td {border-left:0!important;border-right:0!important;}
+.pos-minimal .form-control {border:1px solid #cbd5e1;border-radius:6px;color:#334155;}
+.pos-minimal .form-control:focus {border-color:#64748b;box-shadow:0 0 0 .15rem rgba(100,116,139,.12);}
+.pos-minimal label {font-weight:600;color:#475569;font-size:.9rem;}
+.pos-minimal .alert-info {background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;}
+.pos-minimal .btn {border-radius:6px;font-weight:500;box-shadow:none!important;}
+.pos-minimal .text-primary {color:#334155!important;}
+@media print { .pos-minimal #content-wrapper {background:#fff!important;} .pos-minimal .table-responsive {overflow:visible!important;border:0!important;} .pos-minimal .table th,.pos-minimal .table td {border:1px solid #aaa!important;color:#000!important;} }
