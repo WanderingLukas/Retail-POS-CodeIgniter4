@@ -16,8 +16,12 @@
   th, td { border: 1px solid #aaa !important; padding: 5px !important; color: #000 !important; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
+  .sort-indicator { display: none !important; }
   .thead-dark th { background: #eee !important; color: #000 !important; }
 }
+  .sortable-heading { cursor: pointer; user-select: none; white-space: nowrap; }
+  .sortable-heading:focus-visible { outline: 2px solid #4e73df; outline-offset: -3px; }
+  .sort-indicator { margin-left: 4px; opacity: .7; font-size: .8em; }
 </style>
 
 <h1 class="h3 mb-2 text-gray-800 report-title">Sales Report</h1>
@@ -54,32 +58,32 @@
     </div>
 
     <div class="table-responsive report-table">
-        <table class="table table-bordered table-striped">
+        <table id="salesReportTable" class="table table-bordered table-striped">
             <thead class="thead-dark">
                 <tr>
-                    <th>Sale ID</th>
-                    <th>Date</th>
-                    <th>Product</th>
-                    <th>Customer</th>
-                    <th>Cashier</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="0" title="Sort by Sale ID">Sale ID<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="1" title="Sort by Date">Date<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="2" title="Sort by Product">Product<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="3" title="Sort by Customer">Customer<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="4" title="Sort by Cashier">Cashier<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="5" title="Sort by Quantity">Quantity<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
+                    <th scope="col" class="sortable-heading" tabindex="0" role="button" aria-sort="none" data-column="6" title="Sort by Total">Total<span class="sort-indicator" aria-hidden="true"> ↕</span></th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody id="salesReportBody">
                 <?php if (!empty($sales)): ?>
                     <?php foreach ($sales as $sale): ?>
                         <tr>
-                            <td><?= esc($sale['id']) ?></td>
-                            <td><?= esc($sale['created_at']) ?></td>
+                            <td data-sort="<?= (int) $sale['id'] ?>"><?= esc($sale['id']) ?></td>
+                            <td data-sort="<?= esc($sale['created_at']) ?>"><?= esc($sale['created_at']) ?></td>
                             <td><?= esc($sale['product_name']) ?></td>
                             <td>
                                 <?= esc($sale['customer_name'] ?? 'Walk-in Customer') ?>
                             </td>
                             <td><?= esc($sale['staff_name']) ?></td>
                             <td><?= esc($sale['quantity']) ?></td>
-                            <td>
+                            <td data-sort="<?= esc($sale['total_price']) ?>">
                                 PHP <?= number_format((float) $sale['total_price'], 2) ?>
                             </td>
                         </tr>
@@ -105,5 +109,52 @@
             </tfoot>
         </table>
     </div>
+
+
+<script>
+(() => {
+    const table = document.getElementById('salesReportTable');
+    const body = document.getElementById('salesReportBody');
+    if (!table || !body) return;
+
+    const headings = Array.from(table.querySelectorAll('th[data-column]'));
+    const numericColumns = new Set([0, 5, 6]);
+    let activeColumn = -1;
+    let ascending = true;
+
+    function sortBy(column) {
+        ascending = activeColumn === column ? !ascending : !numericColumns.has(column);
+        activeColumn = column;
+        const rows = Array.from(body.querySelectorAll('tr')).filter(row => row.cells.length === 7);
+        rows.sort((a, b) => {
+            const cellA = a.cells[column];
+            const cellB = b.cells[column];
+            const valueA = (cellA.dataset.sort ?? cellA.textContent).trim();
+            const valueB = (cellB.dataset.sort ?? cellB.textContent).trim();
+            const result = numericColumns.has(column)
+                ? Number(valueA) - Number(valueB)
+                : valueA.localeCompare(valueB, undefined, { sensitivity: 'base', numeric: true });
+            return ascending ? result : -result;
+        });
+        rows.forEach(row => body.appendChild(row));
+        headings.forEach(heading => {
+            const selected = Number(heading.dataset.column) === column;
+            heading.setAttribute('aria-sort', selected ? (ascending ? 'ascending' : 'descending') : 'none');
+            heading.querySelector('.sort-indicator').textContent = selected ? (ascending ? ' ▲' : ' ▼') : ' ↕';
+        });
+    }
+
+    headings.forEach(heading => {
+        const column = Number(heading.dataset.column);
+        heading.addEventListener('click', () => sortBy(column));
+        heading.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                sortBy(column);
+            }
+        });
+    });
+})();
+</script>
 
 <?= view('layouts/footer') ?>
