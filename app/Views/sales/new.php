@@ -108,6 +108,8 @@
                            required>
                 </div>
 
+                <div id="stockWarning" class="alert alert-danger" role="alert" aria-live="polite" style="display: none;"></div>
+
                 <!-- Sale Summary -->
                 <div class="alert alert-info">
                     <p class="mb-1">
@@ -138,6 +140,7 @@ const quantityInput = document.getElementById('quantity');
 const availableStock = document.getElementById('availableStock');
 const totalPrice = document.getElementById('totalPrice');
 const submitButton = document.getElementById('submitSale');
+const stockWarning = document.getElementById('stockWarning');
 
 function updateSaleSummary() {
     const selected = productSelect.selectedOptions[0];
@@ -145,6 +148,8 @@ function updateSaleSummary() {
     const price = Number(selected?.dataset.price || 0);
     const stock = Number(selected?.dataset.stock || 0);
     const quantity = Number(quantityInput.value);
+    stockWarning.style.display = 'none';
+    stockWarning.textContent = '';
 
     if (!productSelect.value) {
         availableStock.textContent = '-';
@@ -159,6 +164,11 @@ function updateSaleSummary() {
         Number.isInteger(quantity) &&
         quantity > 0 &&
         quantity <= stock;
+
+    if (Number.isInteger(quantity) && quantity > stock) {
+        stockWarning.textContent = `Insufficient stock! Only ${stock} unit${stock === 1 ? '' : 's'} available. You requested ${quantity}. Please reduce the quantity.`;
+        stockWarning.style.display = 'block';
+    }
 
     const total = price * (validQuantity ? quantity : 0);
 
